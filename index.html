@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOUTIME - 授業診断アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- スタート画面 -->
+    <div id="start-screen" class="screen active">
+        <div class="container">
+            <div class="logo-section">
+                <h1 class="logo">YOUTIME</h1>
+                <p class="catchphrase">「単位と言ったらYOUTIME」</p>
+            </div>
+            <div class="description">
+                <p>簡単な質問に答えるだけで、<br>あなたに合った授業が見つかる！</p>
+            </div>
+            <div class="user-type-selection">
+                <h2>あなたはどちらですか？</h2>
+                <button class="btn btn-primary" onclick="startDiagnosis('student')">
+                    🎓 学生・新入生
+                </button>
+                <button class="btn btn-secondary" onclick="startDiagnosis('general')">
+                    👔 一般・社会人
+                </button>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <span class="icon">📝</span>
+                    <span>簡単7問の診断</span>
+                </div>
+                <div class="feature">
+                    <span class="icon">🎯</span>
+                    <span>あなたに合った授業を提案</span>
+                </div>
+                <div class="feature">
+                    <span class="icon">⏱️</span>
+                    <span>約2分で完了</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 診断画面 -->
+    <div id="diagnosis-screen" class="screen">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="question-counter">
+                <span id="current-question">1</span> / <span id="total-questions">7</span>
+            </div>
+            <div class="question-section">
+                <h2 class="question-text" id="question-text"></h2>
+                <div class="options">
+                    <button class="option-btn" id="option-a" onclick="selectAnswer('A')">
+                        <span class="option-label">A</span>
+                        <span class="option-text" id="option-a-text"></span>
+                    </button>
+                    <button class="option-btn" id="option-b" onclick="selectAnswer('B')">
+                        <span class="option-label">B</span>
+                        <span class="option-text" id="option-b-text"></span>
+                    </button>
+                </div>
+            </div>
+            <button class="btn btn-back" id="back-btn" onclick="goBack()">← 前の質問に戻る</button>
+            <button class="btn btn-home" id="home-btn" onclick="goHome()">🏠 ホーム画面に戻る</button>
+        </div>
+    </div>
+
+    <!-- 結果画面 -->
+    <div id="result-screen" class="screen">
+        <div class="container">
+            <h1 class="result-title">🎉 診断結果</h1>
+            <div class="type-result">
+                <h2 id="user-type-title"></h2>
+                <p id="user-type-description"></p>
+            </div>
+            <div class="recommended-courses">
+                <h3>📚 あなたにおすすめの授業</h3>
+                <div id="course-list"></div>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="restartDiagnosis()">
+                    🔄 もう一度診断する
+                </button>
+                <button class="btn btn-secondary" onclick="showAllCourses()">
+                    📋 全授業一覧を見る
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全授業一覧画面 -->
+    <div id="courses-screen" class="screen">
+        <div class="container">
+            <h1>📚 授業一覧</h1>
+            <div class="filter-section">
+                <label>学期: 
+                    <select id="semester-filter" onchange="filterCourses()">
+                        <option value="all">すべて</option>
+                        <option value="前期">前期</option>
+                        <option value="後期">後期</option>
+                    </select>
+                </label>
+                <label>特徴: 
+                    <select id="feature-filter" onchange="filterCourses()">
+                        <option value="all">すべて</option>
+                        <option value="プレゼンあり">プレゼンあり</option>
+                        <option value="教科書あり">教科書あり</option>
+                        <option value="実習中心">実習・演習中心</option>
+                    </select>
+                </label>
+            </div>
+            <div id="all-courses-list"></div>
+            <button class="btn btn-back" onclick="backToResult()">← 結果に戻る</button>
+        </div>
+    </div>
+
+    <script src="courses-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
